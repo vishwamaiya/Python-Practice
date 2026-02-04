@@ -1,0 +1,2335 @@
+In Python, there are several built-in string methods available to manipulate and work with strings. Here is a list of common string methods, categorized for easier reference:
+
+### Case Conversion
+- **`upper()`**: Converts all characters to uppercase.
+  ```python
+  "hello".upper()  # 'HELLO'
+  ```
+- **`lower()`**: Converts all characters to lowercase.
+  ```python
+  "HELLO".lower()  # 'hello'
+  ```
+- **`title()`**: Capitalizes the first letter of each word.
+  ```python
+  "hello world".title()  # 'Hello World'
+  ```
+- **`capitalize()`**: Capitalizes the first letter of the string.
+  ```python
+  "hello".capitalize()  # 'Hello'
+  ```
+- **`swapcase()`**: Swaps the case of each letter.
+  ```python
+  "Hello".swapcase()  # 'hELLO'
+  ```
+
+### Whitespace Handling
+- **`strip()`**: Removes leading and trailing whitespace.
+  ```python
+  "  hello  ".strip()  # 'hello'
+  ```
+- **`lstrip()`**: Removes leading whitespace.
+  ```python
+  "  hello".lstrip()  # 'hello'
+  ```
+- **`rstrip()`**: Removes trailing whitespace.
+  ```python
+  "hello  ".rstrip()  # 'hello'
+  ```
+
+### Searching & Testing
+- **`find()`**: Finds the first occurrence of a substring. Returns `-1` if not found.
+  ```python
+  "hello".find("e")  # 1
+  ```
+- **`index()`**: Similar to `find()`, but raises an exception if the substring is not found.
+  ```python
+  "hello".index("e")  # 1
+  ```
+- **`count()`**: Returns the number of occurrences of a substring.
+  ```python
+  "hello world".count("l")  # 3
+  ```
+- **`startswith()`**: Checks if the string starts with the specified prefix.
+  ```python
+  "hello".startswith("he")  # True
+  ```
+- **`endswith()`**: Checks if the string ends with the specified suffix.
+  ```python
+  "hello".endswith("lo")  # True
+  ```
+
+### Replacement & Modification
+- **`replace()`**: Replaces a substring with another substring.
+  ```python
+  "hello world".replace("world", "Python")  # 'hello Python'
+  ```
+- **`join()`**: Joins elements of an iterable with the string as a separator.
+  ```python
+  "-".join(["hello", "world"])  # 'hello-world'
+  ```
+
+### Splitting & Partitioning
+- **`split()`**: Splits the string into a list of substrings based on a delimiter.
+  ```python
+  "hello world".split()  # ['hello', 'world']
+  ```
+- **`splitlines()`**: Splits the string at line breaks.
+  ```python
+  "hello\nworld".splitlines()  # ['hello', 'world']
+  ```
+- **`partition()`**: Splits the string into three parts based on a separator.
+  ```python
+  "hello world".partition(" ")  # ('hello', ' ', 'world')
+  ```
+
+### String Alignment & Padding
+- **`center()`**: Centers the string within a specified width.
+  ```python
+  "hello".center(10)  # '  hello   '
+  ```
+- **`ljust()`**: Left-aligns the string within a specified width.
+  ```python
+  "hello".ljust(10)  # 'hello     '
+  ```
+- **`rjust()`**: Right-aligns the string within a specified width.
+  ```python
+  "hello".rjust(10)  # '     hello'
+  ```
+- **`zfill()`**: Pads the string with zeros on the left until it reaches the specified length.
+  ```python
+  "42".zfill(5)  # '00042'
+  ```
+
+### Encoding & Decoding
+- **`encode()`**: Encodes the string into bytes.
+  ```python
+  "hello".encode()  # b'hello'
+  ```
+- **`decode()`**: Decodes bytes back to a string (in Python 3, it's generally used with byte objects).
+  ```python
+  b'hello'.decode()  # 'hello'
+  ```
+
+### String Formatting
+- **`format()`**: Used to format strings by embedding expressions inside placeholders.
+  ```python
+  "Hello {}".format("world")  # 'Hello world'
+  ```
+
+### Checking String Properties
+- **`isalpha()`**: Returns `True` if all characters are alphabetic.
+  ```python
+  "hello".isalpha()  # True
+  ```
+- **`isdigit()`**: Returns `True` if all characters are digits.
+  ```python
+  "123".isdigit()  # True
+  ```
+- **`isalnum()`**: Returns `True` if all characters are alphanumeric.
+  ```python
+  "hello123".isalnum()  # True
+  ```
+- **`isspace()`**: Returns `True` if all characters are whitespace.
+  ```python
+  "   ".isspace()  # True
+  ```
+===========================
+In Python, **modules** and **packages** help organize and manage code efficiently.
+
+### **1. Module in Python**  
+A **module** is a single Python file (`.py`) containing Python code such as functions, classes, and variables.  
+
+#### **Example of a Module (`math_operations.py`)**  
+```python
+# math_operations.py
+def add(a, b):
+    return a + b
+
+def multiply(a, b):
+    return a * b
+```
+You can use this module in another script by importing it:  
+```python
+import math_operations
+
+result = math_operations.add(5, 3)
+print(result)  # Output: 8
+```
+
+👉 **A module is just a file that contains Python code.**
+
+---
+
+### **2. Package in Python**  
+A **package** is a collection of related modules grouped together in a directory. A package contains a special `__init__.py` file, which makes it behave like a package.
+
+#### **Example of a Package (`math_utils/`)**
+```
+math_utils/       # Package
+│── __init__.py   # This makes it a package
+│── addition.py   # Module 1
+│── multiplication.py   # Module 2
+```
+
+#### **addition.py**
+```python
+def add(a, b):
+    return a + b
+```
+
+#### **multiplication.py**
+```python
+def multiply(a, b):
+    return a * b
+```
+
+#### **Using the Package**
+```python
+from math_utils import addition, multiplication
+
+print(addition.add(4, 6))   # Output: 10
+print(multiplication.multiply(4, 6))  # Output: 24
+```
+----------
+1. **Instance methods** (uses `self`)  
+2. **Class methods** (uses `cls`, operates on class-level data)  
+3. **Static methods** (independent of both instance and class)  
+
+---
+
+### Example Code:
+```python
+import logging
+
+class Example:
+    class_variable = "I am a class variable"
+
+    def __init__(self, name):
+        self.name = name  # Instance variable
+        self.logger = Example.setup_logger()
+
+    # Instance method (requires `self`)
+    def instance_method(self):
+        return f"Hello from instance method, name = {self.name}"
+
+    # Class method (requires `cls`, works on class variables)
+    @classmethod
+    def class_method(cls):
+        return f"Hello from class method, class_variable = {cls.class_variable}"
+
+    # Static method (independent, does not use `self` or `cls`)
+    @staticmethod
+    def static_method():
+        return "Hello from static method, I do not depend on instance or class variables"
+
+    # Example static method for logger setup
+    @staticmethod
+    def setup_logger():
+        logger = logging.getLogger("ExampleLogger")
+        logger.setLevel(logging.INFO)
+        return logger
+
+# Creating an instance of Example
+obj = Example("Mohith")
+
+# Calling instance method
+print(obj.instance_method())  # Uses self
+
+# Calling class method
+print(Example.class_method())  # Uses cls
+
+# Calling static method
+print(Example.static_method())  # No self, no cls
+```
+
+---
+
+### **Key Differences**
+| Method Type | Uses `self`? | Uses `cls`? | When to Use? |
+|------------|------------|------------|-------------|
+| **Instance Method** | ✅ Yes | ❌ No | When it needs access to instance attributes. |
+| **Class Method** | ❌ No | ✅ Yes | When working with class-level data (not instance-specific). |
+| **Static Method** | ❌ No | ❌ No | When it doesn’t need access to instance or class data. |
+
+---
+
+### **Expected Output**
+```
+Hello from instance method, name = Mohith
+Hello from class method, class_variable = I am a class variable
+Hello from static method, I do not depend on instance or class variables
+```
+------------------------------------
+
+Python
+-------
+
+Python is an easy-to-learn and powerful Object-Oriented Programming language. It is a high-level programming language.
+
+ 
+Why Python?
+Easy to Use: Python is comparatively an easier-to-use language as compared to other programming languages.
+Expressive Language: The syntax of Python is closer to how you would write pseudocode. Which makes it capable of expressing the code’s purpose better than many other languages.
+Interpreted Language: Python is an interpreted language; this means that the Python installation interprets and executes the code a line at a time.
+Python is one of the most popular programming languages to be used in Web Development owing to the variety of Web Development platforms built over it like Django, Flask, etc.
+ 
+
+It is used for:
+
+web development (server-side),
+software development,
+mathematics,
+system scripting.
+ 
+
+Why Python?
+Python works on different platforms (Windows, Mac, Linux, Raspberry Pi, etc).
+Python has a simple syntax similar to the English language.
+Python has a syntax that allows developers to write programs with fewer lines than some other programming languages.
+Python runs on an interpreter system, meaning that code can be executed as soon as it is written. This means that prototyping can be very quick.
+Python can be treated in a procedural way, an object-oriented way or a functional way.
+ 
+
+-------------------------------------------------------
+How is memory managed in Python?
+-------------------------------
+The memory is managed by Python private heap space. All Python objects and data structures are located in a private heap but the programmer does not have access to this private heap. Instead, this is taken care of by the Python interpreter.
+
+Python’s memory manager is responsible for the allocation of heap space for Python objects. The core API then gives access to a few tools for the programmer to code.
+It also has an inbuilt garbage collector, as the name suggests this basically recycles all the unused memory and so that it can be made available to the heap space.
+
+Garbage Collection: Unused memory is automatically reclaimed by the garbage collector to prevent memory leaks
+------------------------------------------
+Concepts Related to JSON Handling
+===================================
+1. Serialization
+Serialization is the process of converting a Python object (e.g., a dictionary, list, etc.) into a format that can be easily stored or transmitted. JSON is one such format, and methods like dump and dumps are used for this purpose.
+
+dump: Writes the serialized JSON data to a file.
+dumps: Converts the serialized JSON data into a string.
+
+2. Deserialization
+Deserialization is the reverse process: converting JSON data (string or file) back into a Python object. This allows you to work with the data programmatically in your application. Methods like load and loads handle this.
+
+load: Reads JSON data from a file and converts it to a Python object.
+loads: Converts a JSON string into a Python object.
+
+
+1. dump: Write JSON data to a file
+Purpose: Serialize a Python object and write it directly to a file in JSON format.
+When to use: Use dump when you want to store JSON data in a file.
+Example:
+import json
+
+# Python object
+data = {'name': 'Alice', 'age': 25, 'city': 'New York'}
+
+# Write JSON to a file
+with open('data.json', 'w') as file:
+    json.dump(data, file)
+Result:
+This creates a file data.json with the following content:
+{
+    "name": "Alice",
+    "age": 25,
+    "city": "New York"
+}
+
+2. dumps: Convert a Python object to a JSON string
+Purpose: Serialize a Python object and return it as a JSON-formatted string.
+When to use: Use dumps when you need the JSON data as a string, for example, to send it over a network or include it in logs.
+Example:
+import json
+
+# Python object
+data = {'name': 'Alice', 'age': 25, 'city': 'New York'}
+
+# Convert to JSON string
+json_string = json.dumps(data)
+print(json_string)
+Output:
+{"name": "Alice", "age": 25, "city": "New York"}
+
+3. load: Read JSON data from a file
+Purpose: Read a JSON-formatted file and deserialize it into a Python object.
+When to use: Use load when you need to load JSON data from a file.
+Example:
+p
+
+# Read JSON from a file
+with open('data.json', 'r') as file:
+    loaded_data = json.load(file)
+
+print(loaded_data)
+Output:
+{'name': 'Alice', 'age': 25, 'city': 'New York'}
+
+4. loads: Convert a JSON string to a Python object
+Purpose: Deserialize a JSON-formatted string into a Python object.
+When to use: Use loads when you have JSON data as a string (e.g., received from a web API or read from a database).
+Example:
+
+# JSON string
+json_string = '{"name": "Alice", "age": 25, "city": "New York"}'
+
+# Convert JSON string to Python object
+data = json.loads(json_string)
+print(data)
+Output:
+{'name': 'Alice', 'age': 25, 'city': 'New York'}
+---------------------------------------------------------------
+Pickling and Unpickling in Python?
+--------------------------------------------------------
+In Python, pickling and unpickling are used for serializing and deserializing objects, respectively.
+  
+Pickling: This is the process of converting a Python object into a byte stream, which can then be saved to a file or transmitted over a network. This is useful for saving the state of an object so it can be reloaded later.  
+
+Unpickling: This is the process of converting a byte stream back into a Python object. This is useful for restoring the state of an object that was previously saved. 
+
+1. **Saving State**: When you need to save the state of an object to disk so that it can be reloaded later. This is useful for long-running automation tasks where you might need to pause and resume the task.
+
+2. **Data Transfer**: When you need to transfer Python objects over a network between different processes or systems. Pickling allows you to convert the object into a byte stream that can be easily transmitted.
+
+3. **Caching**: When you want to cache the results of expensive computations or data retrieval operations. By pickling the results, you can quickly reload them without having to recompute or re-fetch the data.
+
+Here is an example of how to use pickling and unpickling in Python:
+
+```python
+import pickle
+
+# Example object to pickle
+data = {'key': 'value', 'number': 42}
+
+# Pickling the object
+with open('data.pkl', 'wb') as file:
+    pickle.dump(data, file)
+
+# Unpickling the object
+with open('data.pkl', 'rb') as file:
+    loaded_data = pickle.load(file)
+
+print(loaded_data)
+```
+
+In this example:
+- The `pickle.dump` function is used to serialize the `data` object and write it to a file named `data.pkl`.
+- The `pickle.load` function is used to read the byte stream from the file and deserialize it back into a Python object.
+----------------------------------------
+What is PYTHONPATH?
+------------------------
+The PYTHONPATH environment variable is used by the Python interpreter to determine which directories to search for modules when importing them. It supplements the default search path for module files and allows users to add additional directories where Python will look for modules and packages.
+
+How to set Python Path:
+set PYTHONPATH=C:\path\to\my\modules;C:\another\path
+
+---------------------------------------
+What are python namespaces?
+---------------------------------
+A Python namespace is a container that holds a set of identifiers (names) and ensures that all names are unique within that container to avoid naming conflicts.
+
+Local: Names defined within a function.
+Enclosing: Names defined in any enclosing functions (functions containing other functions).
+Global: Names defined at the top-level of a module or declared global using the global keyword.
+Built-in: Names pre-defined in the Python built-in namespace.
+
+
+x = 'global'
+
+def outer():
+    x = 'enclosing'
+    def inner():
+        x = 'local'
+        print(x)  # This will print 'local'
+    inner()
+    print(x)  # This will print 'enclosing'
+
+outer()
+print(x)  # This will print 'global'
+
+--------------------------------------------------------
+What does *args and  kwargs mean?
+-----------------------------------------
+.*args: It is used to pass multiple arguments in a function.
+ kwargs: It is used to pass multiple keyworded arguments in a function in python.
+ 
+ 
+def greet(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+# Calling the function with keyword arguments
+greet(name="John", age=25, country="USA")
+
+------------------------------------------------------
+What is the purpose of is, not and in operators?
+------------------------------------------------------
+Operators are referred to as special functions that take one or more values(operands) and produce a corresponding result.
+
+is: returns the true value when both the operands are true  (Example: “x” is ‘x’)
+not: returns the inverse of the boolean value based upon the operands (example:”1” returns “0” and vice-versa.
+In: helps to check if the element is present in a given Sequence or not.
+-------------------------------------------------------
+Logical Operators
+------------------
+1.and - if both are true returns true
+2.or - if one is true returns true
+3.not - returns negation - if true returnd false.if false returns true
+-------------------------------------------------------------------------
+Arrays
+------
+It is a collection or ordered series of elements of the same type.
+
+from array import *
+import array as arr
+import array
+
+a = array('i',[1,2,3,4])
+
+----------------------------------------------------------------------------------
+Data Types
+===============
+In Python, lists, tuples, sets, and dictionaries are built-in data structures that allow you to store collections of items.
+
+### List
+A list is an ordered, mutable collection of items. Lists are defined using square brackets `[]`.
+
+```python
+# List example
+my_list = [1, 2, 3, 4, 5]
+
+# Common list methods
+my_list.append(6)          # Adds an item to the end of the list
+my_list.remove(3)          # Removes the first occurrence of an item
+my_list.pop()              # Removes and returns the last item
+my_list.sort()             # Sorts the list in ascending order
+my_list.reverse()          # Reverses the order of the list
+my_list.index(2)           # Returns the index of the first occurrence of an item
+my_list.count(2)           # Returns the number of occurrences of an item
+my_list.clear()            # Removes all items from the list
+```
+
+### Tuple
+A tuple is an ordered, immutable collection of items. Tuples are defined using parentheses `()`.
+
+```python
+# Tuple example
+my_tuple = (1, 2, 3, 4, 5)
+
+# Common tuple methods
+my_tuple.count(2)          # Returns the number of occurrences of an item
+my_tuple.index(2)          # Returns the index of the first occurrence of an item
+```
+
+### Set
+A set is an unordered collection of unique items. Sets are defined using curly braces `{}` or the `set()` function.
+
+```python
+# Set example
+my_set = {1, 2, 3, 4, 5}
+
+# Common set methods
+my_set.add(6)              # Adds an item to the set
+my_set.remove(3)           # Removes an item from the set; raises KeyError if not found
+my_set.discard(3)          # Removes an item from the set if it is present
+my_set.pop()               # Removes and returns an arbitrary item
+my_set.clear()             # Removes all items from the set
+my_set.union({6, 7})       # Returns the union of sets
+my_set.intersection({2, 3})# Returns the intersection of sets
+my_set.difference({2, 3})  # Returns the difference of sets
+```
+
+### Dictionary
+A dictionary is an unordered collection of key-value pairs. Dictionaries are defined using curly braces `{}` with key-value pairs separated by colons `:`.
+
+```python
+# Dictionary example
+my_dict = {'a': 1, 'b': 2, 'c': 3}
+
+# Common dictionary methods
+my_dict.keys()             # Returns a view object of the dictionary's keys
+my_dict.values()           # Returns a view object of the dictionary's values
+my_dict.items()            # Returns a view object of the dictionary's key-value pairs
+my_dict.get('a')           # Returns the value for a key if it exists, else None
+my_dict.update({'d': 4})   # Updates the dictionary with key-value pairs from another dictionary
+my_dict.pop('b')           # Removes and returns the value for a key
+my_dict.clear()            # Removes all items from the dictionary
+```
+---------------------------------------------------------------------------
+OOPS
+----
+### **Method Resolution Order (MRO) in Python**
+**Method Resolution Order (MRO)** determines the sequence in which Python looks up methods and attributes in a class hierarchy when multiple inheritance is used.
+
+### **Why is MRO Needed?**
+- When a class inherits from multiple parent classes, there might be methods with the same name in different parent classes.
+- MRO defines the order in which Python searches for a method in the parent classes to avoid ambiguity and ensure a predictable behavior.
+
+### **How MRO Works?**
+Python uses the **C3 Linearization Algorithm (also called C3 MRO)** to determine the order. The key rules are:
+1. **A class is checked before its parents** (i.e., a child class is searched before its base classes).
+2. **Left-to-right order is followed** in case of multiple inheritance.
+3. **A parent class is only checked after all its child classes have been checked**.
+
+### **How to View MRO?**
+Python provides multiple ways to check the MRO of a class:
+1. Using `__mro__` attribute:
+   ```python
+   print(D.__mro__)
+   ```
+2. Using `mro()` method:
+   ```python
+   print(D.mro())
+   ```
+3. Using `help()` function:
+   ```python
+   help(D)
+   ```
+
+---
+
+### **Example of MRO**
+```python
+class A:
+    def show(self):
+        print("Inside A")
+
+class B(A):
+    def show(self):
+        print("Inside B")
+
+class C(A):
+    def show(self):
+        print("Inside C")
+
+class D(B, C):
+    pass  # No 'show' method in D
+
+obj = D()
+obj.show()  # Which method is called?
+```
+
+#### **MRO for Class D:**
+```
+D → B → C → A → object
+```
+- Since `D` does not have a `show()` method, Python first looks in `B`, finds it, and executes `print("Inside B")`.
+- The method in `C` is never reached.
+
+**Output:**
+```
+Inside B
+```
+
+---
+
+### **Key Takeaways**
+- MRO defines the order of method lookup in a class hierarchy.
+- Python follows the **C3 Linearization (MRO)** algorithm.
+- You can check MRO using `__mro__`, `mro()`, or `help()`.
+- **For multiple inheritance**, Python searches methods **from left to right** in the base class list.
+-----------------------------------------------------------------------------------------------------------------------
+1.Encapsulation
+===================
+Encapsulation is the bundling of data (attributes) and methods (functions) that work on the data within a single unit, typically a class. 
+It also restricts direct access to some components, which is a way of preventing accidental modification of data.
+
+Use access modifiers (_ for protected and __ for private) to control access to class attributes and methods.
+
+Example:
+
+class BankAccount:
+    def __init__(self, account_number, owner_name, initial_balance):
+        self.account_number = account_number  # Attribute (data)
+        self.owner_name = owner_name          # Attribute (data)
+        self.__balance = initial_balance      # Encapsulated Attribute (data)
+
+    # Method to deposit money into the account (operates on __balance)
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount  # Modifies __balance
+        else:
+            print("Deposit amount must be positive.")
+
+    # Method to withdraw money from the account (operates on __balance)
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount  # Modifies __balance
+        else:
+            print("Insufficient funds or invalid amount.")
+
+    # Method to check the current balance (accesses __balance)
+    def check_balance(self):
+        return self.__balance  # Returns __balance
+
+# Create a BankAccount instance
+account = BankAccount("12345", "John Doe", 1000)
+
+# Interact with the account using the bundled methods
+account.deposit(500)
+account.withdraw(200)
+print("Current Balance:", account.check_balance())  # Output: 1300
+
+-----------------------------------------------------------------------------------------------------------------------
+
+2.Abstarction
+=============
+Abstraction is the concept of hiding complex implementation details and showing only the essential features of the object. 
+This helps simplify interaction with complex systems by focusing only on necessary details.
+Achieved through abstract classes and methods using the abc module.
+
+An abstract class is a class that cannot be instantiated directly. It is intended to be subclassed, and it may include abstract methods that must be implemented in any subclass.
+An abstract method is a method that has no implementation in the abstract class, and any subclass must provide its own implementation of this method.
+
+
+Example:
+from abc import ABC, abstractmethod
+
+# Abstract class (Provides the blueprint)
+class Car(ABC):
+
+    @abstractmethod
+    def start_engine(self):
+        pass
+    
+    @abstractmethod
+    def stop_engine(self):
+        pass
+
+    @abstractmethod
+    def drive(self):
+        pass
+
+# Concrete class (Implementation)
+class Sedan(Car):
+    
+    def start_engine(self):
+        print("Sedan engine started.")
+    
+    def stop_engine(self):
+        print("Sedan engine stopped.")
+    
+    def drive(self):
+        print("Driving the sedan.")
+
+class SUV(Car):
+    
+    def start_engine(self):
+        print("SUV engine started.")
+    
+    def stop_engine(self):
+        print("SUV engine stopped.")
+    
+    def drive(self):
+        print("Driving the SUV.")
+    
+# Creating objects of concrete classes
+sedan = Sedan()
+suv = SUV()
+
+# Interacting with the objects (abstraction in action)
+sedan.start_engine()
+sedan.drive()
+sedan.stop_engine()
+
+suv.start_engine()
+suv.drive()
+suv.stop_engine()
+	
+--------------------------------------------------------------------------------------------------------------------------
+3.Inheritance
+==============
+Inheritance is a way to create new classes from existing classes, inheriting their attributes and methods. 
+The primary goal of inheritance is to allow reuse of code
+
+super() is essential when using multiple inheritance because it follows the Method Resolution Order (MRO), which ensures each class in the hierarchy is only initialized once, in the correct order.
+
+Example:
+
+# Parent class (Base class)
+class Vehicle:
+    def __init__(self, speed, fuel_capacity):
+        self.speed = speed  # Attribute (common to all vehicles)
+        self.fuel_capacity = fuel_capacity  # Attribute (common to all vehicles)
+    
+    def start(self):
+        return "Vehicle started"
+    
+    def stop(self):
+        return "Vehicle stopped"
+    
+    def accelerate(self):
+        return f"Accelerating at {self.speed} km/h"
+    
+
+# Child class (Inheriting from Vehicle)
+class Car(Vehicle):
+    def __init__(self, speed, fuel_capacity, model):
+        super().__init__(speed, fuel_capacity)  # Inherit the parent class attributes
+        self.model = model  # New attribute for the Car class
+    
+    def open_sunroof(self):
+        return "Sunroof opened"
+    
+
+# Another Child class (Inheriting from Vehicle)
+class Truck(Vehicle):
+    def __init__(self, speed, fuel_capacity, cargo_capacity):
+        super().__init__(speed, fuel_capacity)  # Inherit the parent class attributes
+        self.cargo_capacity = cargo_capacity  # New attribute for the Truck class
+    
+    def load_cargo(self):
+        return f"Loading cargo of {self.cargo_capacity} tons"
+    
+
+# Another Child class (Inheriting from Vehicle)
+class Bike(Vehicle):
+    def __init__(self, speed, fuel_capacity, bike_type):
+        super().__init__(speed, fuel_capacity)  # Inherit the parent class attributes
+        self.bike_type = bike_type  # New attribute for the Bike class
+    
+    def kickstart(self):
+        return "Bike kickstarted"
+
+# Creating objects of the child classes
+car = Car(150, 50, "Sedan")
+truck = Truck(80, 200, 15)
+bike = Bike(120, 15, "Sport")
+
+# Interacting with the objects
+print(car.start())  # Inherited from Vehicle
+print(car.accelerate())  # Inherited from Vehicle
+print(car.open_sunroof())  # Specific to Car
+
+print(truck.start())  # Inherited from Vehicle
+print(truck.load_cargo())  # Specific to Truck
+
+print(bike.start())  # Inherited from Vehicle
+print(bike.kickstart())  # Specific to Bike
+
+
+Types of Inheritance
+---------------------
+1. Single Inheritance
+In single inheritance, a child class inherits from only one parent class. This is the simplest form of inheritance.
+
+# Parent class
+class Animal:
+    def eat(self):
+        return "Eating"
+
+# Child class
+class Dog(Animal):
+    def bark(self):
+        return "Barking"
+
+# Testing single inheritance
+dog = Dog()
+print(dog.eat())   # Inherited method
+print(dog.bark())  # Child class method
+
+
+
+2. Multiple Inheritance
+In multiple inheritance, a child class inherits from multiple parent classes. This is possible in Python but can lead to complexity, so it’s often used cautiously.
+
+# Parent class 1
+class Engine:
+    def start(self):
+        return "Engine started"
+
+# Parent class 2
+class Wheels:
+    def roll(self):
+        return "Wheels rolling"
+
+# Child class
+class Car(Engine, Wheels):
+    def drive(self):
+        return "Car is driving"
+
+# Testing multiple inheritance
+car = Car()
+print(car.start())   # Inherited from Engine
+print(car.roll())    # Inherited from Wheels
+print(car.drive())   # Car's own method
+
+
+3. Multilevel Inheritance
+In multilevel inheritance, a class is derived from a class which is also derived from another class. This forms a "chain" of inheritance.
+
+# Base class
+class Animal:
+    def breathe(self):
+        return "Breathing"
+
+# Intermediate class (inherits from Animal)
+class Mammal(Animal):
+    def feed_milk(self):
+        return "Feeding milk"
+
+# Derived class (inherits from Mammal)
+class Dog(Mammal):
+    def bark(self):
+        return "Barking"
+
+# Testing multilevel inheritance
+dog = Dog()
+print(dog.breathe())   # Inherited from Animal
+print(dog.feed_milk()) # Inherited from Mammal
+print(dog.bark())      # Dog's own method
+
+
+4. Hierarchical Inheritance
+
+In hierarchical inheritance, multiple child classes inherit from a single parent class.
+
+# Parent class
+class Animal:
+    def breathe(self):
+        return "Breathing"
+
+# Child class 1
+class Dog(Animal):
+    def bark(self):
+        return "Barking"
+
+# Child class 2
+class Cat(Animal):
+    def meow(self):
+        return "Meowing"
+
+# Testing hierarchical inheritance
+dog = Dog()
+cat = Cat()
+print(dog.breathe())  # Inherited from Animal
+print(dog.bark())     # Dog's own method
+print(cat.breathe())  # Inherited from Animal
+print(cat.meow())     # Cat's own method
+
+
+5. Hybrid Inheritance
+Hybrid inheritance is a combination of two or more types of inheritance. This typically involves a mix of single, multiple, multilevel, or hierarchical inheritance structures. Hybrid inheritance can be complex, so it’s often best to keep it as simple as possible.
+
+# Base class
+class Animal:
+    def breathe(self):
+        return "Breathing"
+
+# Intermediate class (inherits from Animal)
+class Mammal(Animal):
+    def feed_milk(self):
+        return "Feeding milk"
+
+# First level child class (inherits from Animal)
+class Reptile(Animal):
+    def lay_eggs(self):
+        return "Laying eggs"
+
+# Derived class with multiple inheritance
+class Platypus(Mammal, Reptile):
+    def swim(self):
+        return "Swimming"
+
+# Testing hybrid inheritance
+platypus = Platypus()
+print(platypus.breathe())    # Inherited from Animal
+print(platypus.feed_milk())  # Inherited from Mammal
+print(platypus.lay_eggs())   # Inherited from Reptile
+print(platypus.swim())       # Platypus' own method
+
+---------------------------------------------------------------------------------------------------------------
+4.Polymorphism 
+===============
+Polymorphism allows methods to do different things based on the object it is acting upon. 
+It can be implemented in Python through method overriding and operator overloading.
+
+1. Method Overriding (Runtime Polymorphism)
+In method overriding, a subclass provides a specific implementation of a method already defined in its superclass. This is an example of runtime polymorphism because the method that gets executed is decided at runtime based on the object instance.
+
+# Base class
+class Animal:
+    def sound(self):
+        return "Some sound"
+
+# Derived class 1
+class Dog(Animal):
+    def sound(self):
+        return "Bark"
+
+# Derived class 2
+class Cat(Animal):
+    def sound(self):
+        return "Meow"
+
+# Derived class 3
+class Cow(Animal):
+    def sound(self):
+        return "Moo"
+
+# Testing method overriding
+animals = [Dog(), Cat(), Cow()]
+for animal in animals:
+    print(animal.sound())
+
+
+2. Method Overloading (Compile-time Polymorphism)
+Python doesn’t support true method overloading as in other languages like Java. However, you can simulate it by using default parameters or variable-length arguments (*args or **kwargs) to achieve a similar effect.
+
+
+class Calculator:
+    def add(self, a, b, c=0):
+        return a + b + c
+
+# Testing method overloading
+calc = Calculator()
+print(calc.add(3, 5))       # Calls add with two arguments
+print(calc.add(3, 5, 10))   # Calls add with three arguments
+
+
+--------------------------------------------------------------------------------
+
+
+Data Structures
+---------------
+
+Data Structures are used to organize,store and manage data for efficient access and modification.
+
+Built-in data strucutures
+--------------------------
+1.list
+2.dictionary
+3.tuple
+4.set
+
+User-defined data structures
+-----------------------------
+1.stack
+2.queue
+3.tree
+4.linkedlist
+5.graph
+6.hashmap
+
+Arrays
+------
+Arrays are used to store data of just one type.
+
+import array as arr
+
+a = arr.array('i',[1,2,3,4,5])
+--------------------------------------------------- 
+Stacks
+------
+Stacks are made from arrays
+Stacks follow the LIFO principle
+They have pointer called TOP which is to track the top of the element
+
+1.push()
+2.pop()
+
+-----------------------------------------------------------
+Queues
+------
+
+Queues are made from arrays
+Queues follow the FIFO principle
+Operations can be performed from the front or back of the queue.
+
+En-Queue operation is adding elements into the queue
+De-Queue operation is to delete elements from the queue
+
+------------------------------------------------------------------
+Trees
+-----
+Trees are helpful to define hierarchy
+Trees starts with the root node and go further down
+Last nodes are called as the child nodes
+
+Types of Traverasals
+--------------------
+1.In-order Traversal: refers to visiting the left nodes followed by the root and then right nodes.
+2.Pre-order traversal: refers to visitng the root nodes followed by the left nodes and then right nodes
+3.Post-order traversal: refrs to visiting the left nodes followed by the right nodes and then root node
+
+------------------------------------------------------------------------
+Linked List
+-----------
+
+Linked Lists are made up of two fields, the data and the next field
+The data field holds data and the next field points to the next node
+The first node is called as the head
+
+Doubly Linked List
+-------------------
+It has an additional refrence attribute pointing to the previous node
+
+Circular Linked List
+--------------------
+Tha last node of it points to the head instead of null`
+
+--------------------------------------------------------------
+Graphs
+------
+
+Graphs closely represnt- real world geographical locations
+They have vertices and edges
+Can be used to find shortest path and help in finding least cost
+
+---------------------------------------------------------------------
+Hash Table/ Hashmap
+-------------------
+
+Is a type of data structure that maps keys to its value pairs.
+
+----------------------------------------------------------------
+Merge Sort Algorithm
+--------------------
+It follows the divide and conquer rule.The given list is first divided into smaller lists and then. records them in the desired sequence.
+-------------------------------------------------------
+
+Specialised Collections data types
+----------------------------------
+namedtuple() - returns a tuple with a named value for each element in the tuple.
+
+from collections import namedtuple
+
+my_tuple = namedtuple('Courses','technololgy, name')
+value = my_tuple('data Science', 'python')
+
+--------------------------------------------------------------------
+deque
+------
+Is an optimised list to perform insertion and deletion easily
+
+
+my_list = ['a','b','c','d']
+d = deque(my_list)
+
+----------------------------------------------------------
+
+Chainmap
+---------
+
+Is a dictionary like class fro creating a single view of multiple mappings
+
+my_dict1 = {1: 'a', 2: 'b'}
+my_dict2 = {3: 'c', 4: 'd'}
+res = ChainMap(my_dict1, my_dict2)
+
+-----------------------------------------------------------------
+
+Counter
+--------
+
+Is a dictionary subclass for counting hashable objects
+
+my_list = [1,1,2,3,2,4,5,4,5,6,1,2,3,8]
+res = Counter(my_list)
+
+---------------------------------------------------------
+Regular Expressions in Python
+---------------------------
+
+Regular expressions (regex) are sequences of characters that form search patterns. Python provides the `re` module for working with regular expressions.
+
+#### Importing the `re` Module
+
+```python
+import re
+```
+
+#### Basic Functions
+
+1. **`re.search()`**: Searches for the pattern within the string. Returns the first match object or `None` if no match is found.
+   
+   ```python
+   match = re.search(r'\d+', 'The year is 2024')
+   if match:
+       print(match.group())  # Output: 2024
+   ```
+
+2. **`re.match()`**: Checks for a match only at the beginning of the string. Returns a match object or `None`.
+   
+   ```python
+   match = re.match(r'The', 'The year is 2024')
+   if match:
+       print(match.group())  # Output: The
+   ```
+
+3. **`re.findall()`**: Finds all matches of the pattern in the string and returns a list of all matches.
+   
+   ```python
+   matches = re.findall(r'\d+', '2024 is the year 2023 was')
+   print(matches)  # Output: ['2024', '2023']
+   ```
+
+4. **`re.split()`**: Splits the string by occurrences of the pattern.
+   
+   ```python
+   parts = re.split(r'\s+', 'This is a test')
+   print(parts)  # Output: ['This', 'is', 'a', 'test']
+   ```
+
+5. **`re.sub()`**: Replaces occurrences of the pattern with a replacement string.
+   
+   ```python
+   result = re.sub(r'\d+', 'YEAR', 'The year is 2024')
+   print(result)  # Output: The year is YEAR
+   ```
+
+6. **`re.compile()`**: Compiles a regex pattern into a regex object for repeated use.
+   
+   ```python
+   pattern = re.compile(r'\d+')
+   match = pattern.search('The year is 2024')
+   if match:
+       print(match.group())  # Output: 2024
+   ```
+
+#### Special Characters
+
+- **`.`**: Matches any character except a newline.
+- **`^`**: Matches the start of the string.
+- **`$`**: Matches the end of the string.
+- **`*`**: Matches 0 or more repetitions of the preceding pattern.
+- **`+`**: Matches 1 or more repetitions of the preceding pattern.
+- **`?`**: Matches 0 or 1 repetition of the preceding pattern.
+- **`[]`**: Used to specify a character class. `[a-z]` matches any lowercase letter.
+- **`{m,n}`**: Matches between `m` and `n` repetitions of the preceding pattern.
+- **`\`**: Escapes special characters or denotes a special sequence.
+- **`|`**: Matches either the pattern before or after the `|`.
+
+#### Special Sequences
+
+- **`\d`**: Matches any digit, equivalent to `[0-9]`.
+- **`\D`**: Matches any non-digit character.
+- **`\s`**: Matches any whitespace character.
+- **`\S`**: Matches any non-whitespace character.
+- **`\w`**: Matches any word character (alphanumeric plus underscore).
+- **`\W`**: Matches any non-word character.
+
+
+### Special Characters Examples
+
+1. **`.`: Matches any character except a newline.**
+
+   ```python
+   result = re.search(r'c.t', 'cat')
+   print(result.group())  # Output: cat
+   ```
+
+2. **`^`: Matches the start of the string.**
+
+   ```python
+   result = re.search(r'^The', 'The quick brown fox')
+   print(result.group())  # Output: The
+   ```
+
+3. **`$`: Matches the end of the string.**
+
+   ```python
+   result = re.search(r'fox$', 'The quick brown fox')
+   print(result.group())  # Output: fox
+   ```
+
+4. **`*`: Matches 0 or more repetitions of the preceding pattern.**
+
+   ```python
+   result = re.search(r'ca*t', 'ct')
+   print(result.group())  # Output: ct
+   ```
+
+5. **`+`: Matches 1 or more repetitions of the preceding pattern.**
+
+   ```python
+   result = re.search(r'ca+t', 'cat')
+   print(result.group())  # Output: cat
+   ```
+
+6. **`?`: Matches 0 or 1 repetition of the preceding pattern.**
+
+   ```python
+   result = re.search(r'colou?r', 'color')
+   print(result.group())  # Output: color
+   ```
+
+7. **`[]`: Used to specify a character class. `[a-z]` matches any lowercase letter.**
+
+   ```python
+   result = re.search(r'[a-z]', 'Hello123')
+   print(result.group())  # Output: e
+   ```
+
+8. **`{m,n}`: Matches between `m` and `n` repetitions of the preceding pattern.**
+
+   ```python
+   result = re.search(r'\d{2,4}', 'Year 2024')
+   print(result.group())  # Output: 2024
+   ```
+
+9. **`\`: Escapes special characters or denotes a special sequence.**
+
+   ```python
+   result = re.search(r'\$', 'Price is $100')
+   print(result.group())  # Output: $
+   ```
+
+10. **`|`: Matches either the pattern before or after the `|`.**
+
+    ```python
+    result = re.search(r'cat|dog', 'I have a dog')
+    print(result.group())  # Output: dog
+    ```
+
+### Special Sequences Examples
+
+1. **`\d`: Matches any digit, equivalent to `[0-9]`.**
+
+   ```python
+   result = re.search(r'\d+', 'Order 12345')
+   print(result.group())  # Output: 12345
+   ```
+
+2. **`\D`: Matches any non-digit character.**
+
+   ```python
+   result = re.search(r'\D+', 'Order 12345')
+   print(result.group())  # Output: Order 
+   ```
+
+3. **`\s`: Matches any whitespace character.**
+
+   ```python
+   result = re.search(r'\s+', 'Hello World')
+   print(result.group())  # Output: (a space)
+   ```
+
+4. **`\S`: Matches any non-whitespace character.**
+
+   ```python
+   result = re.search(r'\S+', '   Hello')
+   print(result.group())  # Output: Hello
+   ```
+
+5. **`\w`: Matches any word character (alphanumeric plus underscore).**
+
+   ```python
+   result = re.search(r'\w+', 'Hello_World!')
+   print(result.group())  # Output: Hello_World
+   ```
+
+6. **`\W`: Matches any non-word character.**
+
+   ```python
+   result = re.search(r'\W+', 'Hello, World!')
+   print(result.group())  # Output: , 
+   ```
+
+These examples should give you a clear understanding of how each special character and sequence works in Python regular expressions!
+
+#### Example: Validating an Email Address
+
+```python
+email_pattern = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
+email = 'user@example.com'
+
+if re.match(email_pattern, email):
+    print('Valid email')
+else:
+    print('Invalid email')
+```
+
+#### Flags
+
+- **`re.IGNORECASE`** (`re.I`): Ignores case when matching.
+- **`re.MULTILINE`** (`re.M`): `^` and `$` match the start and end of each line.
+- **`re.DOTALL`** (`re.S`): `.` matches any character, including a newline.
+
+Example with flags:
+
+```python
+pattern = re.compile(r'test', re.IGNORECASE)
+matches = pattern.findall('This is a Test')
+print(matches)  # Output: ['Test']
+```
+
+----------------------------------------------------------------
+Lambda Function
+---------------
+In Python, a `lambda` function is a small anonymous function defined with the `lambda` keyword. It can have any number of arguments but only one expression. The expression is evaluated and returned. Lambda functions are often used for short, throwaway functions that are not worth naming.
+
+### Syntax
+```python
+lambda arguments: expression
+```
+
+### Example
+Here is an example of using a `lambda` function to create an anonymous function that adds 10 to a number:
+
+```python
+# Define a lambda function
+add_ten = lambda x: x + 10
+
+# Use the lambda function
+print(add_ten(5))  # Output: 15
+```
+
+### When to Use Lambda Functions
+- **Short, simple functions**: When you need a small function for a short period of time and don't want to formally define it using `def`.
+- **Higher-order functions**: When passing a simple function as an argument to higher-order functions like `map()`, `filter()`, and `sorted()`.
+
+### Example with `map()`
+```python
+# Use lambda with map to add 10 to each element in a list
+numbers = [1, 2, 3, 4, 5]
+result = map(lambda x: x + 10, numbers)
+print(list(result))  # Output: [11, 12, 13, 14, 15]
+```
+
+### Example with `filter()`
+```python
+# Use lambda with filter to get even numbers from a list
+numbers = [1, 2, 3, 4, 5, 6]
+result = filter(lambda x: x % 2 == 0, numbers)
+print(list(result))  # Output: [2, 4, 6]
+```
+
+### Example with `sorted()`
+```python
+# Use lambda with sorted to sort a list of tuples by the second element
+pairs = [(1, 'one'), (2, 'two'), (3, 'three'), (4, 'four')]
+sorted_pairs = sorted(pairs, key=lambda pair: pair[1])
+print(sorted_pairs)  # Output: [(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]
+```
+
+1. Using with map()
+=================
+The map() function applies a given function to all items in an iterable. Lambda functions are often used to create the function on-the-fly.
+
+numbers = [1, 2, 3, 4, 5]
+squared = list(map(lambda x: x ** 2, numbers))
+print(squared)  # Output: [1, 4, 9, 16, 25]
+
+2. Using with filter()
+=========================
+The filter() function filters elements from an iterable based on a function that returns True or False. 
+
+numbers = [1, 2, 3, 4, 5, 6]
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+print(even_numbers)  # Output: [2, 4, 6]
+
+3. Using with Reduce()
+==========================
+Reduces an iterable to a single value by applying a binary function (a function that takes two arguments) cumulatively to the elements of the iterable.
+
+from functools import reduce
+
+numbers = [1, 2, 3, 4, 5]
+
+# Sum all numbers
+total = reduce(lambda x, y: x + y, numbers)
+
+print(total)
+# Output: 15
+
+
+------------------------------------------------
+
+File Handling
+--------------
+Types of files
+
+1.Binary - 0's ans 1's
+2.Text
+
+
+Operations(CRUD)
+------------------
+1.Create
+2.Reading
+3.Update
+4.Delete
+
+------------------------------------------
+File handling
+--------------
+# **File Handling in Python**
+
+## **File Modes**  
+- `'r'` – Opens the file for reading (file must exist).  
+- `'w'` – Opens the file for writing (creates/overwrites the file).  
+- `'a'` – Opens the file for appending (adds content to the end).  
+- `'x'` – Creates a new file (fails if file exists).  
+- `'b'` – Opens the file in binary mode.  
+- `'t'` – Opens the file in text mode (default).  
+- `'+'` – Opens the file for both reading and writing.
+
+---
+
+## **File Methods**  
+### Reading:
+- **`read(size)`** – Reads `size` bytes or the entire file if size is omitted.  
+- **`readline(size)`** – Reads one line or up to `size` characters.  
+- **`readlines()`** – Reads all lines and returns them as a list.
+
+### Writing:
+- **`write(string)`** – Writes a string to the file.  
+- **`writelines(lines)`** – Writes a list of strings to the file.
+
+### File Pointer:
+- **`tell()`** – Returns the current position of the file pointer.  
+- **`seek(offset, whence)`** – Moves the file pointer to a specific position.
+
+### File Management:
+- **`close()`** – Closes the file to free resources.  
+- **`flush()`** – Flushes the internal file buffer.  
+- **`truncate(size)`** – Truncates the file to the specified size.  
+
+### Miscellaneous:
+- **`fileno()`** – Returns the file descriptor.  
+- **`isatty()`** – Checks if the file is connected to a terminal device.
+
+---
+
+Sure! Here's an example demonstrating **all file modes and methods** in Python:  
+
+---
+
+### **1. Reading a File (`'r'`)**  
+```python
+# Reading from an existing file
+with open("example.txt", "r") as file:
+    content = file.read()
+    print("Content of the file (read mode):")
+    print(content)
+```
+
+---
+
+### **2. Writing to a File (`'w'`)**  
+```python
+# Writing to a file (overwrites content if the file exists)
+with open("example.txt", "w") as file:
+    file.write("This is a new file created using write mode.\n")
+
+# Reading the file after writing
+with open("example.txt", "r") as file:
+    print("Content after writing:")
+    print(file.read())
+```
+
+---
+
+### **3. Appending to a File (`'a'`)**  
+```python
+# Appending to the existing file
+with open("example.txt", "a") as file:
+    file.write("Appending a new line to the file.\n")
+
+# Reading the file after appending
+with open("example.txt", "r") as file:
+    print("Content after appending:")
+    print(file.read())
+```
+
+---
+
+### **4. Creating a File (`'x'`)**  
+```python
+# Creating a new file (fails if the file already exists)
+try:
+    with open("new_file.txt", "x") as file:
+        file.write("This file was created using exclusive creation mode.\n")
+except FileExistsError:
+    print("File already exists.")
+```
+
+---
+
+### **5. Reading and Writing (`'r+'`)**  
+```python
+# Reading and writing to a file (file must exist)
+with open("example.txt", "r+") as file:
+    print("Original content:")
+    print(file.read())
+
+    file.write("Added using r+ mode.\n")
+
+# Reading the updated file
+with open("example.txt", "r") as file:
+    print("Content after using r+ mode:")
+    print(file.read())
+```
+
+---
+
+### **6. Writing and Reading (`'w+'`)**  
+```python
+# Writing and reading from a file (overwrites existing content)
+with open("example.txt", "w+") as file:
+    file.write("Writing and reading in w+ mode.\n")
+    file.seek(0)  # Move pointer to the beginning
+    print("Content after writing in w+ mode:")
+    print(file.read())
+```
+
+---
+
+### **7. Appending and Reading (`'a+'`)**  
+```python
+# Appending and reading from a file
+with open("example.txt", "a+") as file:
+    file.write("Appending and reading in a+ mode.\n")
+    file.seek(0)  # Move pointer to the beginning
+    print("Content after appending in a+ mode:")
+    print(file.read())
+```
+
+---
+
+### **8. Binary Mode (`'rb'`, `'wb'`, `'ab'`)**  
+#### Writing in Binary Mode:  
+```python
+# Writing binary data to a file
+with open("binary_file.bin", "wb") as file:
+    file.write(b"Binary data: \x00\x01\x02\x03")
+```
+
+#### Reading in Binary Mode:  
+```python
+# Reading binary data from a file
+with open("binary_file.bin", "rb") as file:
+    binary_content = file.read()
+    print("Binary content:", binary_content)
+```
+
+---
+
+### **9. File Pointer Operations**  
+```python
+# Demonstrating tell() and seek()
+with open("example.txt", "r") as file:
+    print("Initial pointer position:", file.tell())  # Pointer position
+    file.read(10)  # Read the first 10 characters
+    print("Pointer after reading 10 characters:", file.tell())  # Updated position
+    file.seek(0)  # Move pointer to the beginning
+    print("Pointer after seek:", file.tell())  # Reset position
+```
+
+---
+
+### **10. Truncating a File**  
+```python
+# Truncating a file to a specific size
+with open("example.txt", "a+") as file:
+    file.write("Extra content to demonstrate truncation.\n")
+    file.truncate(20)  # Keep only the first 20 characters
+    file.seek(0)  # Reset pointer to read the truncated file
+    print("Content after truncation:")
+    print(file.read())
+```
+
+---
+
+### **11. Checking File Descriptor and Terminal**  
+```python
+with open("example.txt", "r") as file:
+    print("File Descriptor:", file.fileno())  # Returns an integer descriptor
+    print("Is a terminal device:", file.isatty())  # False for regular files
+```
+--------------------------------------------------------------------
+Exception Handling
+---------------------
+An exception is an evemt, which occurs during the execution of a program, that disrupts the normal flow of the program's instructions.
+
+try
+except
+else
+finally
+
+----------------------------------
+__init__
+-------------
+
+The _init_ is a special type of method in Python that is called automatically when the memory is allocated for a new object. The main role of _init_ is to initialize the values of instance members for objects. 
+
+class  Student:
+def _init_ (self, name, age, marks):
+self.name = name
+self.age = age
+self.marks = 950
+S1 = Student("ABC", 22, 950)
+# S1 is the instance of class Student.
+# _init allocates memory for S1.
+print(S1.name)
+print(S1.age)
+print(S1.marks)
+--------------------------------------------
+Decorators
+-----------
+Decorators are one of the most helpful and powerful tools of Python. These are used to modify the behavior of the function. Decorators provide the flexibility to wrap another function to expand the working of wrapped function, without permanently modifying it.
+
+Extending the functionalities of exisiting functions without modifying them
+
+
+def div(a,b):
+    print(a/b)
+
+def smart_div(function):
+    def innerFunc(a,b):
+        if a < b:
+            a,b = b,a
+        return function(a,b)
+    return innerFunc
+
+div = smart_div(div)
+div(3,9)
+---------------------------------------------
+1. **Shallow Copy**:
+   - A shallow copy creates a new object, but inserts references into it to the objects found in the original.
+   - Changes to mutable objects within the copied object will affect the original object.
+
+2. **Deep Copy**:
+   - A deep copy creates a new object and recursively adds copies of nested objects found in the original.
+   - Changes to mutable objects within the copied object will not affect the original object.
+
+import copy
+
+# Original list
+original_list = [[1, 2, 3], [4, 5, 6]]
+
+# Shallow copy
+shallow_copied_list = copy.copy(original_list)
+
+# Deep copy
+deep_copied_list = copy.deepcopy(original_list)
+
+# Modify the original list
+original_list[0][0] = 'X'
+
+print("Original List:", original_list)
+print("Shallow Copied List:", shallow_copied_list)
+print("Deep Copied List:", deep_copied_list)
+```
+
+Output:
+```
+Original List: [['X', 2, 3], [4, 5, 6]]
+Shallow Copied List: [['X', 2, 3], [4, 5, 6]]
+Deep Copied List: [[1, 2, 3], [4, 5, 6]]
+```
+
+------------------------------------------------
+Generators
+------------
+Generators in Python are a special type of iterable, like lists or tuples. However, unlike lists, they do not store their contents in memory. Instead, they generate values on the fly and yield them one at a time, which makes them very memory efficient, especially for large datasets.
+
+### Creating a Generator
+
+A generator function is defined like a normal function but uses the `yield` statement to return values one at a time.
+
+```python
+def my_generator():
+    yield 1
+    yield 2
+    yield 3
+
+# Using the generator
+gen = my_generator()
+print(next(gen))  # Output: 1
+print(next(gen))  # Output: 2
+print(next(gen))  # Output: 3
+```
+
+### Generator Methods
+
+1. **`next()`**: This method is used to retrieve the next value from the generator. If the generator is exhausted, it raises a `StopIteration` exception.
+
+2. **`send(value)`**: This method resumes the generator and sends a value that can be used to modify the generator's state.
+
+3. **`throw(type, value=None, traceback=None)`**: This method is used to raise an exception inside the generator.
+
+4. **`close()`**: This method is used to stop the generator.
+
+### Example of Using `send()`, `throw()`, and `close()`
+
+```python
+def my_generator():
+    try:
+        yield 1
+        yield 2
+        yield 3
+    except GeneratorExit:
+        print("Generator closed")
+    except Exception as e:
+        print(f"Exception: {e}")
+
+gen = my_generator()
+print(next(gen))  # Output: 1
+print(gen.send(None))  # Output: 2
+gen.throw(Exception, "Test Exception")  # Output: Exception: Test Exception
+gen.close()  # Output: Generator closed
+```
+
+### Advantages of Generators
+
+1. **Memory Efficiency**: Generators are memory efficient because they generate items one at a time and only when required.
+2. **Lazy Evaluation**: Generators use lazy evaluation, meaning they generate values only when needed.
+3. **Infinite Sequences**: Generators can represent infinite sequences, such as streams of data or mathematical series.
+
+### When to Use Generators
+
+1. **Large Datasets**: When working with large datasets that do not fit into memory.
+2. **Streaming Data**: For handling streaming data where data is continuously generated.
+3. **Pipelines**: In data processing pipelines where intermediate results are passed from one stage to another.
+
+### Example of a Generator for Fibonacci Sequence
+
+```python
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+# Using the generator
+for num in fibonacci(10):
+    print(num)
+```
+
+In this example, the `fibonacci` function generates Fibonacci numbers one at a time, which can be iterated over using a for loop. This approach is memory efficient and suitable for generating large sequences.
+
+
+D/W Generator and Normal Functions
+------------------------------------
+A generator function in Python uses the yield keyword to return values one at a time, allowing you to iterate over them without storing the entire sequence in memory. A normal function, on the other hand, uses the return keyword to return a single value and terminates the function.
+
+In the generator function, yield returns one value at a time and maintains the state of the function, allowing it to resume where it left off. In the normal function, return returns the entire list at once, which can consume more memory for large sequences.
+
+-----------------------------------------------------------------------------------------------
+Fabric is an open source python library that is used to execute commands remotely over SSH.
+Paramiko is a Python library that makes a connection with a remote device through SSh
+SSH or Secure Socket Shell, is a network protocol that provides a secure way to access a remote computer
+--------------------------------
+Iterators
+-------------
+Iterator - Is an object that contains a sequence or countable values that can be traversed upon.
+Iterable - An iterable is any Python object capable of returning its members one at a time, permitting it to be iterated over in a for-loop.
+
+The iter() method returns an iterator for the given argument.
+
+phones = ['apple', 'samsung', 'oneplus']
+phones_iter = iter(phones)
+print(next(phones_iter))
+----------------------------------------------
+finditer()  - function matches a pattern in a string and returns an iterator that yields the Match objects of all non-overlapping matches.
+
+import re
+s = 'Readability counts.'
+pattern = r'[aeoui]'
+
+matches = re.finditer(pattern, s)
+for match in matches:
+    print(match)
+------------------------------------------
+Logging
+------------
+DEBUG - Detailed information, typically of interest only when diagnosing problems
+INFO - Confirmation that things are working as expected.
+WARNING - An indication that something unexpected happened
+ERROR - Due to  a more serious problem, that software has not been able to perform some function
+CRITICAL - A serious error, indicating that the program itself may be unable to continue running.
+
+
+
+import logging
+
+# Configure basic logging
+logging.basicConfig(level=logging.INFO)
+
+logging.debug("This is a debug message")
+logging.info("This is an info message")
+logging.warning("This is a warning message")
+logging.error("This is an error message")
+logging.critical("This is a critical message")
+
+
+logging.basicConfig(filename='app.log', level=logging.DEBUG, 
+                    format='%(asctime)s - %(levelname)s - %(message)s')
+
+logging.info("This message will be logged in a file.")
+
+-------------------------------------------------
+pdb debugger
+-----------------
+Here are some of the commands you can use in the pdb debugger:
+
+n or next: execute the current line and move to the next line
+s or step: execute the current line and step into any function calls
+c or continue: continue execution until the next breakpoint
+l or list: show the current code context (default: 11 lines around the current line)
+p or print: evaluate and print an expression (e.g. p x to print the value of the x variable)
+q or quit: quit the debugger and exit the program
+
+
+example:
+
+import pdb
+
+def factorial(n):
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n-1)
+
+pdb.set_trace()  # Set a breakpoint here
+print(factorial(5))
+-----------------------------------
+`pandas` and `numpy` are two essential libraries in Python for data manipulation and numerical computations.
+
+### pandas
+`pandas` is a powerful data manipulation and analysis library. It provides data structures like `DataFrame` and `Series` that are designed to handle structured data intuitively and efficiently. Key features include:
+
+- **DataFrame**: A 2-dimensional labeled data structure with columns of potentially different types.
+- **Series**: A 1-dimensional labeled array capable of holding any data type.
+- **Data Manipulation**: Functions for merging, reshaping, selecting, and cleaning data.
+- **Time Series**: Tools for working with time series data.
+
+Example:
+import pandas as pd
+
+# Creating a DataFrame
+data = {'Name': ['Alice', 'Bob', 'Charlie'], 'Age': [25, 30, 35]}
+df = pd.DataFrame(data)
+
+# Displaying the DataFrame
+print(df)
+
+
+### numpy
+`numpy` is the fundamental package for numerical computing in Python. It provides support for arrays, matrices, and many mathematical functions to operate on these data structures. Key features include:
+
+- **ndarray**: A powerful N-dimensional array object.
+- **Mathematical Functions**: Functions for performing element-wise operations, linear algebra, and statistical operations.
+- **Broadcasting**: A mechanism for performing operations on arrays of different shapes.
+
+Example:
+import numpy as np
+
+# Creating an array
+arr = np.array([1, 2, 3, 4, 5])
+
+# Performing an element-wise operation
+arr_squared = arr ** 2
+
+# Displaying the array
+print(arr_squared)
+
+
+-----------------------------------------------------
+Why Numpy v/s Python list
+--------------
+1. Fast
+2. Convenient
+3. Less memory
+---------------------------------------------------
+1. What Are Design Patterns?
+--------------------
+Definition: Design patterns are standardized solutions to common problems in software design. They provide a proven way to structure and solve issues that occur repeatedly in software development.
+
+Purpose: To promote code reusability, flexibility, and maintainability.
+- **Categories**:
+  1. **Creational Patterns**: Focus on object creation.
+  2. **Structural Patterns**: Deal with object composition and relationships.
+  3. **Behavioral Patterns**: Concerned with communication between objects.
+
+---
+2. Creational Design Patterns**
+a. Singleton Pattern**
+- **Purpose**: Ensures a class has only one instance and provides a global point of access to it.
+- **When to Use**: When you need a single instance of a class throughout your application (e.g., logging, database connection).
+- **Example**:
+  ```python
+  class Singleton:
+      _instance = None
+
+      def __new__(cls):
+          if cls._instance is None:
+              cls._instance = super(Singleton, cls).__new__(cls)
+          return cls._instance
+
+  s1 = Singleton()
+  s2 = Singleton()
+  print(s1 == s2)  # Output: True
+  ```
+- **Avoid**: Overusing Singleton can lead to problems like hidden dependencies and difficulty in testing.
+
+#### **b. Factory Method Pattern**
+- **Purpose**: Provides an interface for creating objects, allowing subclasses to alter the type of objects that will be created.
+- **When to Use**: When a class can’t anticipate the type of objects it needs to create.
+- **Example**:
+  ```python
+  class Animal:
+      def speak(self):
+          pass
+
+  class Dog(Animal):
+      def speak(self):
+          return "Woof!"
+
+  class Cat(Animal):
+      def speak(self):
+          return "Meow!"
+
+  class AnimalFactory:
+      @staticmethod
+      def create_animal(animal_type):
+          if animal_type == "dog":
+              return Dog()
+          elif animal_type == "cat":
+              return Cat()
+
+  animal = AnimalFactory.create_animal("dog")
+  print(animal.speak())  # Output: Woof!
+  ```
+- **Avoid**: Using it for simple object creation where a constructor would suffice.
+
+#### **c. Builder Pattern**
+- **Purpose**: Separates the construction of a complex object from its representation.
+- **When to Use**: When creating complex objects that require multiple steps.
+- **Example**:
+  ```python
+  class Car:
+      def __init__(self):
+          self.wheels = None
+          self.engine = None
+
+  class CarBuilder:
+      def __init__(self):
+          self.car = Car()
+
+      def add_wheels(self, wheels):
+          self.car.wheels = wheels
+          return self
+
+      def add_engine(self, engine):
+          self.car.engine = engine
+          return self
+
+      def build(self):
+          return self.car
+
+  car_builder = CarBuilder().add_wheels(4).add_engine('V8').build()
+  ```
+- **Avoid**: Overusing it for simple objects.
+
+---
+
+### **3. Structural Design Patterns**
+
+#### **a. Adapter Pattern**
+- **Purpose**: Allows incompatible interfaces to work together.
+- **When to Use**: When you want to use a class with an incompatible interface.
+- **Example**:
+  ```python
+  class EuropeanSocket:
+      def voltage(self):
+          return "220V"
+
+  class USASocket:
+      def voltage(self):
+          return "110V"
+
+  class Adapter:
+      def __init__(self, socket):
+          self.socket = socket
+
+      def voltage(self):
+          return f"Adapter: {self.socket.voltage()} to 110V"
+
+  socket = EuropeanSocket()
+  adapter = Adapter(socket)
+  print(adapter.voltage())  # Output: Adapter: 220V to 110V
+  ```
+- **Avoid**: Creating too many adapters as it can lead to unnecessary complexity.
+
+#### **b. Decorator Pattern**
+- **Purpose**: Adds behavior to objects dynamically without affecting other objects of the same class.
+- **When to Use**: When you need to add responsibilities to individual objects.
+- **Example**:
+  ```python
+  def make_bold(func):
+      def wrapped():
+          return f"<b>{func()}</b>"
+      return wrapped
+
+  @make_bold
+  def greet():
+      return "Hello"
+
+  print(greet())  # Output: <b>Hello</b>
+  ```
+- **Avoid**: Using it when simple inheritance could be a better option.
+
+#### **c. Facade Pattern**
+- **Purpose**: Provides a simplified interface to a complex subsystem.
+- **When to Use**: When you need to simplify a complex set of interfaces.
+- **Example**:
+  ```python
+  class CPU:
+      def freeze(self):
+          return "CPU frozen"
+
+  class Memory:
+      def load(self):
+          return "Memory loaded"
+
+  class HardDrive:
+      def read(self):
+          return "Data read"
+
+  class ComputerFacade:
+      def __init__(self):
+          self.cpu = CPU()
+          self.memory = Memory()
+          self.hard_drive = HardDrive()
+
+      def start(self):
+          return f"{self.cpu.freeze()}, {self.memory.load()}, {self.hard_drive.read()}"
+
+  computer = ComputerFacade()
+  print(computer.start())  # Output: CPU frozen, Memory loaded, Data read
+  ```
+- **Avoid**: Using it when the system is simple enough to be managed without a facade.
+
+---
+
+### **4. Behavioral Design Patterns**
+
+#### **a. Observer Pattern**
+- **Purpose**: Defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified.
+- **When to Use**: When multiple objects need to update in response to an event.
+- **Example**:
+  ```python
+  class Subject:
+      def __init__(self):
+          self._observers = []
+
+      def attach(self, observer):
+          self._observers.append(observer)
+
+      def notify(self, message):
+          for observer in self._observers:
+              observer.update(message)
+
+  class Observer:
+      def update(self, message):
+          print(f"Received message: {message}")
+
+  subject = Subject()
+  observer = Observer()
+  subject.attach(observer)
+  subject.notify("Hello Observers!")  # Output: Received message: Hello Observers!
+  ```
+- **Avoid**: Using it when only a single observer is needed.
+
+#### **b. Strategy Pattern**
+- **Purpose**: Encapsulates a family of algorithms and makes them interchangeable.
+- **When to Use**: When you have multiple ways of performing a task and want to select the algorithm at runtime.
+- **Example**:
+  ```python
+  class FlyBehavior:
+      def fly(self):
+          pass
+
+  class FlyWithWings(FlyBehavior):
+      def fly(self):
+          return "Flying with wings"
+
+  class NoFly(FlyBehavior):
+      def fly(self):
+          return "Cannot fly"
+
+  class Duck:
+      def __init__(self, fly_behavior):
+          self.fly_behavior = fly_behavior
+
+      def perform_fly(self):
+          return self.fly_behavior.fly()
+
+  duck = Duck(FlyWithWings())
+  print(duck.perform_fly())  # Output: Flying with wings
+  ```
+- **Avoid**: Over-complicating code when a single algorithm suffices.
+
+#### **c. Command Pattern**
+- **Purpose**: Encapsulates a request as an object, thereby allowing for parameterization and queuing of requests.
+- **When to Use**: When you want to parameterize objects with operations or queue operations.
+- **Example**:
+  ```python
+  class Command:
+      def execute(self):
+          pass
+
+  class LightOnCommand(Command):
+      def __init__(self, light):
+          self.light = light
+
+      def execute(self):
+          return self.light.on()
+
+  class Light:
+      def on(self):
+          return "Light is on"
+
+  light = Light()
+  light_on_command = LightOnCommand(light)
+  print(light_on_command.execute())  # Output: Light is on
+  ```
+- **Avoid**: Using it when a simple function call would be more appropriate.
+
+---
+
+### **5. When to Use Design Patterns**
+- **Use Design Patterns** when:
+  - The problem is common and recurring.
+  - You need to increase code reusability and maintainability.
+  - The project complexity justifies the overhead of implementing a pattern.
+
+### **6. When Not to Use Design Patterns**
+- **Avoid Design Patterns** when:
+  - The problem is too simple, and a direct solution is more efficient.
+  - The pattern adds unnecessary complexity.
+  - You’re trying to force a pattern where it doesn’t naturally fit.
+
+### **7. Final Tips**
+- **Start Simple**: Don't force patterns. Use them only when they clearly solve a problem.
+- **Refactor**: If you notice recurring issues, consider refactoring using a design pattern.
+- **Stay Flexible**: Design patterns are not rules; they’re guidelines. Adapt them to fit your specific needs.
+
+-----------------------------------
+What are Closures in Python?
+
+A **closure** in Python is a function object that retains access to the variables in its lexical scope even after the outer function has finished executing. Closures are created when a nested function references variables from its containing function.
+
+#### Key Characteristics of Closures:
+1. A closure is a nested function.
+2. The nested function references variables from its enclosing scope.
+3. The enclosing function has returned, but the references are retained.
+
+#### Example:
+```python
+def outer_function(message):
+    def inner_function():
+        print(message)
+    return inner_function
+
+closure_func = outer_function("Hello, Python Closures!")
+closure_func()  # Output: Hello, Python Closures!
+```
+
+Here, `inner_function` is a closure because it captures and retains access to the `message` variable from the `outer_function`, even after `outer_function` has completed execution.
+
+---
+
+### When to Use Closures in Python Automation?
+
+Closures are useful in scenarios where:
+1. **State Persistence**: You need to retain the state or data for a function without using global variables or classes.
+   - Example: Maintaining test-specific configurations or counters across test runs.
+2. **Encapsulation**: Closures allow encapsulating logic and data within a function to prevent unintentional modification.
+   - Example: Storing login credentials or session-related data.
+3. **Dynamic Behavior**: Create functions dynamically with specific configurations.
+   - Example: Creating custom validation or data formatting functions for different tests.
+
+#### Practical Example in Automation:
+Imagine you're automating test cases and want to dynamically generate test functions based on test data:
+
+```python
+def test_generator(test_name):
+    def test_function():
+        print(f"Running {test_name}")
+        # Add specific test logic here
+    return test_function
+
+# Create closures for different test cases
+test_case_1 = test_generator("Login Test")
+test_case_2 = test_generator("Signup Test")
+
+# Execute the tests
+test_case_1()  # Output: Running Login Test
+test_case_2()  # Output: Running Signup Test
+```
+
+This approach allows dynamic generation and encapsulation of test logic, making your automation framework flexible and scalable.
+
+#### Additional Use Cases in Automation:
+- Retaining browser session or configuration between different test functions.
+- Creating reusable validation or action functions with specific parameters (e.g., verifying UI elements with different expected values).
+- Implementing decorators for test setup or teardown logic.
+=========================================================================
+### **Threading in Python Automation**  
+Threading in Python is used for concurrent execution of tasks, allowing multiple operations to run in parallel. It is useful when tasks are **I/O-bound** (such as reading files, making API calls, or database operations), rather than CPU-bound.
+
+Python provides the `threading` module to create and manage threads. However, due to Python’s **Global Interpreter Lock (GIL)**, threads do not achieve true parallelism in CPU-bound tasks. For CPU-intensive tasks, `multiprocessing` is preferred.
+
+---
+
+### **When to Use Threading?**
+Threading is useful when multiple tasks need to be executed at the same time without blocking each other, such as:
+1. **Web Scraping** – Fetching multiple URLs simultaneously.
+2. **Automated Testing** – Running multiple test cases in parallel.
+3. **Logging** – Writing logs while performing other tasks.
+4. **GUI Applications** – Running background tasks without freezing the UI.
+5. **API Calls** – Making multiple API requests concurrently.
+
+---
+
+### **Real-Time Example: Running Multiple Test Cases in Parallel**
+Suppose you are using Selenium for web automation, and you want to test multiple web pages at the same time. Instead of running them sequentially, you can use threading to run them in parallel.
+
+#### **Example: Using Threading for Parallel Test Execution**
+```python
+import threading
+from selenium import webdriver
+
+# Function to launch a browser and open a URL
+def open_browser(url):
+    driver = webdriver.Chrome()  # Initialize WebDriver
+    driver.get(url)
+    print(f"Opened {url}")
+    driver.quit()
+
+# List of websites to test
+urls = [
+    "https://www.google.com",
+    "https://www.bing.com",
+    "https://www.yahoo.com"
+]
+
+# Creating and starting threads
+threads = []
+for url in urls:
+    thread = threading.Thread(target=open_browser, args=(url,))
+    threads.append(thread)
+    thread.start()
+
+# Wait for all threads to complete
+for thread in threads:
+    thread.join()
+
+print("All browsers have been tested!")
+```
+### **Explanation:**
+1. Three threads are created, each opening a different website.
+2. All threads run concurrently, reducing total execution time.
+3. `thread.start()` initiates the thread.
+4. `thread.join()` ensures all threads complete before moving ahead.
+
+---
+
+### **Key Points:**
+- Use **threading** when tasks are **I/O-bound** (e.g., API calls, Selenium testing, database queries).
+- Avoid threading for **CPU-bound** tasks (use `multiprocessing` instead).
+- Be cautious of **race conditions** and use thread synchronization (`Lock`, `Semaphore`, `Queue`) when needed.
+-------------------------------------------------------------
